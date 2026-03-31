@@ -72,4 +72,9 @@ Despite excellent performance, results should be interpreted with caution. Chemi
 Future work may include validating the models on external datasets, removing potential data leakage features such as activity-related variables, and exploring advanced deep learning methods to improve predictive performance.
 
 ## 12. Repository Structure
--[Regression QSAR for solubility prediction](https://github.com/fabienne-mansour/drug-discovery-qsar-ml/blob/main/01_ESOL_QSAR_Workflow.ipynb)
+- [Regression QSAR for solubility prediction](https://github.com/fabienne-mansour/drug-discovery-qsar-ml/blob/main/01_ESOL_QSAR_Workflow.ipynb)
+- [Classification QSAR for BACE-1 inhibitor prediction](https://github.com/fabienne-mansour/drug-discovery-qsar-ml/blob/main/02_BACE_inhibitor_QSAR_Workflow.ipynb)
+- [BACE-1 dataset](https://github.com/fabienne-mansour/drug-discovery-qsar-ml/blob/main/bace.csv)
+- [ESOL dataset](Loaded directly from public URL in notebook
+- [Project overview and findings](https://github.com/fabienne-mansour/drug-discovery-qsar-ml/blob/main/README.md)
+  
