@@ -1,7 +1,7 @@
-Python
-RDKit
-NumPy
+python
+rdkit
+numpy
 pandas
 scikit-learn
-XGBoost
+xgboost
 matplotlib
