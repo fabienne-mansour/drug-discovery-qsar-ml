@@ -27,4 +27,5 @@ For the ESOL dataset, molecular descriptors are generated using RDKit to capture
 
 ### 3.2 BACE-1
 The BACE-1 dataset contains a high number of molecular descriptors, which may introduce noise and redundancy. To address this, low-variance features are removed to retain informative descriptors and improve model performance.
+
 Additionally, pIC50 is included in the dataset and may represent experimental activity information, which introduces a potential data leakage risk. This limitation is acknowledged when interpreting model performance.
