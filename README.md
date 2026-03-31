@@ -29,3 +29,46 @@ For the ESOL dataset, molecular descriptors are generated using RDKit to capture
 The BACE-1 dataset contains a high number of molecular descriptors, which may introduce noise and redundancy. To address this, low-variance features are removed to retain informative descriptors and improve model performance.
 
 Additionally, pIC50 is included in the dataset and may represent experimental activity information, which introduces a potential data leakage risk. This limitation is acknowledged when interpreting model performance.
+
+## 4. QSAR Workflow
+
+A structured QSAR workflow is applied to both datasets to ensure consistency and reproducibility. This includes data preparation, train-test splitting, model development, model comparison, model interpretation, and validation to evaluate performance and robustness.
+
+## 5. Models Evaluated 
+
+### 5.1 ESOL: Regression 
+Multiple regression models are evaluated for predicting aqueous solubility, including Linear Regression as a baseline model, and Random Forest and Gradient Boosting as non-linear ensemble methods to capture complex relationships between molecular descriptors and solubility.
+
+### 5.2 BACE-1: Classification 
+Multiple classification models are evaluated for predicting BACE-1 inhibitor activity. Logistic Regression is used as a baseline model, while Random Forest and XGBoost are applied as ensemble methods to capture complex relationships within the high-dimensional descriptor space.
+
+## 6. Results Summary 
+
+### 6.1 ESOL Results
+Among the evaluated regression models, Random Forest achieved the best predictive performance. Feature importance analysis showed LogP as the most important descriptor, followed by molecular weight and polarity-related features, supporting the relevance of physicochemical properties in solubility prediction.
+
+### 6.2 BACE-1 Results
+Among the evaluated classification models, XGBoost (threshold = 0.3) achieved the best performance. The model demonstrated high accuracy, strong ROC-AUC, and stable cross-validation results, indicating robust prediction of BACE-1 inhibitor activity.
+
+## 7. Model Interpretation & Validation 
+Model interpretation and validation techniques are applied to better understand model performance and ensure reliability. These include feature importance analysis, PCA chemical space visualization, variance ratio assessment, cross-validation, and ROC curve evaluation.
+
+## 8. Key Findings
+- Ensemble models outperformed baseline models in both regression and classification tasks
+- Random Forest demonstrated strong performance for solubility prediction in the ESOL dataset
+- XGBoost achieved the best classification performance for BACE-1 inhibitor prediction
+- Feature importance analysis highlighted key molecular descriptors influencing predictions
+- The QSAR workflow successfully generalized across different drug discovery problems
+
+## 9. Clinical Relevance 
+BACE-1 inhibitors have been extensively explored for Alzheimer’s disease treatment by pharmaceutical companies including Merck, Eli Lilly, and Biogen. However, no BACE-1 inhibitor has received FDA approval due to lack of efficacy and safety concerns, including liver toxicity (Atabecestat) and failed Phase III trials (Verubecestat).
+
+These challenges highlight the importance of AI-driven drug discovery approaches to better identify promising candidates and reduce late-stage clinical failures.
+
+## 10. Limitations 
+Despite excellent performance, results should be interpreted with caution. Cheminformatics datasets often contain high-dimensional descriptors and potential noise, which may lead to overly optimistic performance. Additionally, the inclusion of pIC50 as an input feature may introduce data leakage, further inflating model accuracy. External validation and removal of activity-related variables are therefore recommended to ensure more realistic and robust predictions.
+
+## 11. Future Work
+Future work may include validating the models on external datasets, removing potential data leakage features such as activity-related variables, and exploring advanced deep learning methods to improve predictive performance.
+
+
