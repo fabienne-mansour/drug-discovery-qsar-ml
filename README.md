@@ -71,4 +71,5 @@ Despite excellent performance, results should be interpreted with caution. Chemi
 ## 11. Future Work
 Future work may include validating the models on external datasets, removing potential data leakage features such as activity-related variables, and exploring advanced deep learning methods to improve predictive performance.
 
-
+## 12. Repository Structure
+-[Regression QSAR for solubility prediction](https://github.com/fabienne-mansour/drug-discovery-qsar-ml/blob/main/01_ESOL_QSAR_Workflow.ipynb)
