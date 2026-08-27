@@ -20,6 +20,8 @@ The BACE-1 dataset is used to develop a **classification QSAR model** to predict
 
 This dataset contains high-dimensional molecular descriptors, introducing complexity and potential noise. Feature selection techniques were applied to improve model performance. The target variable distribution is relatively balanced, making the dataset suitable for classification modelling.
 
+**Dataset:** [BACE-1 dataset (DeepChem)](https://deepchemdata.s3-us-west-1.amazonaws.com/datasets/bace.csv) 
+
 ## 3. Feature Engineering 
 
 ### 3.1 ESOL 
@@ -74,7 +76,7 @@ Future work may include validating the models on external datasets, removing pot
 ## 12. Repository Structure
 - [Regression QSAR for solubility prediction](https://github.com/fabienne-mansour/drug-discovery-qsar-ml/blob/main/01_ESOL_QSAR_Workflow.ipynb)
 - [Classification QSAR for BACE-1 inhibitor prediction](https://github.com/fabienne-mansour/drug-discovery-qsar-ml/blob/main/02_BACE_inhibitor_QSAR_Workflow.ipynb)
-- [BACE-1 dataset](https://github.com/fabienne-mansour/drug-discovery-qsar-ml/blob/main/bace.csv)
+- [BACE-1 dataset](https://deepchemdata.s3-us-west-1.amazonaws.com/datasets/bace.csv) 
 - ESOL dataset: Loaded directly from public URL in notebook
 - [Project overview and findings](https://github.com/fabienne-mansour/drug-discovery-qsar-ml/blob/main/README.md)
   
