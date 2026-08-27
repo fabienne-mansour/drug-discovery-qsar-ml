@@ -123,6 +123,14 @@ This project focuses on predicting molecular properties and activity. Project 4 
 
 > **Computational success is only the beginning of drug discovery.**
 
+## References
+
+### Clinical Drug Discovery
+
+- Coimbra, J. R., Resende, R., Custódio, J. B. A., Salvador, J. A. R., & Santos, A. E. (2024). *BACE1 Inhibitors for Alzheimer's Disease: Current Challenges and Future Perspectives.* Journal of Alzheimer's Disease, 101(S1), S53–S78. https://doi.org/10.3233/JAD-240146
+
+- Egan, M. F., Kost, J., Tariot, P. N., et al. (2018). *Randomized Trial of Verubecestat for Mild-to-Moderate Alzheimer's Disease.* New England Journal of Medicine, 378(18), 1691–1703. https://doi.org/10.1056/NEJMoa1706441
+
 ## 10. Limitations 
 Despite excellent performance, results should be interpreted with caution. Cheminformatics datasets often contain high-dimensional descriptors and potential noise, which may lead to overly optimistic performance. Additionally, the inclusion of pIC50 as an input feature may introduce data leakage, further inflating model accuracy. External validation and removal of activity-related variables are therefore recommended to ensure more realistic and robust predictions.
 
