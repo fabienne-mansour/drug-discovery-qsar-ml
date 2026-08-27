@@ -1,4 +1,3 @@
-python
 rdkit
 numpy
 pandas
