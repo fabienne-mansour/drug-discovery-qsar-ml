@@ -8,6 +8,8 @@ This project applies machine learning to two drug discovery tasks. The first dat
 
 Together, these projects demonstrate a generalizable machine learning workflow applicable to multiple drug discovery tasks, highlighting the role of Medical AI in accelerating pharmaceutical research.
 
+**Tools:** Python, pandas, NumPy, scikit-learn, XGBoost, RDKit, Matplotlib, Jupyter Notebook.
+
 ## 2. Datasets
 
 ### 2.1 ESOL: Solubility Prediction 
