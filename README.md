@@ -6,7 +6,7 @@ Drug discovery is a challenging and time-consuming process. Machine learning and
 
 This project applies machine learning to two drug discovery tasks. The first dataset (ESOL) focuses on regression, predicting aqueous solubility from molecular descriptors. The second dataset (BACE-1) focuses on classification, predicting inhibitor activity for a therapeutic target associated with Alzheimer's disease.
 
-Together, these projects demonstrate a generalizable machine learning workflow applicable to multiple drug discovery tasks, highlighting the role of Medical AI in accelerating pharmaceutical research.
+Together, these projects demonstrate how a structured machine learning workflow can be applied to different drug discovery tasks, highlighting the role of Medical AI in supporting pharmaceutical research.
 
 **Tools:** Python, pandas, NumPy, scikit-learn, XGBoost, RDKit, Matplotlib, Jupyter Notebook.
 
@@ -72,7 +72,7 @@ Multiple classification models are evaluated for predicting BACE-1 inhibitor act
 Among the evaluated regression models, Random Forest achieved the best predictive performance. Feature importance analysis showed LogP as the most important descriptor, followed by molecular weight and polarity-related features, supporting the relevance of physicochemical properties in solubility prediction.
 
 ### 6.2 BACE-1 Results
-Among the evaluated classification models, XGBoost (threshold = 0.3) achieved the best performance. The model demonstrated high accuracy, strong ROC-AUC, and stable cross-validation results, indicating robust prediction of BACE-1 inhibitor activity.
+Among the evaluated classification models, XGBoost (threshold = 0.3) achieved the strongest performance in this experiment. The model showed high accuracy, strong ROC-AUC, and stable cross-validation results, although these findings should be interpreted cautiously because pIC50 was included as an input feature and may introduce data leakage.
 
 ## 7. Model Interpretation & Validation 
 Model interpretation and validation techniques are applied to better understand model performance and ensure reliability. These include feature importance analysis, PCA chemical space visualization, variance ratio assessment, cross-validation, and ROC curve evaluation.
@@ -82,7 +82,8 @@ Model interpretation and validation techniques are applied to better understand 
 - Random Forest demonstrated strong performance for solubility prediction in the ESOL dataset
 - XGBoost achieved the best classification performance for BACE-1 inhibitor prediction
 - Feature importance analysis highlighted key molecular descriptors influencing predictions
-- The QSAR workflow successfully generalized across different drug discovery problems
+- The same structured QSAR workflow could be adapted to both regression and classification tasks in drug discovery
+ 
 
 ## 9. Clinical Perspective
 
@@ -133,10 +134,10 @@ This project focuses on predicting molecular properties and activity. Project 4 
 - Egan, M. F., Kost, J., Tariot, P. N., et al. (2018). *Randomized Trial of Verubecestat for Mild-to-Moderate Alzheimer's Disease.* New England Journal of Medicine, 378(18), 1691–1703. https://doi.org/10.1056/NEJMoa1706441
 
 ## 11. Limitations 
-Despite excellent performance, results should be interpreted with caution. Cheminformatics datasets often contain high-dimensional descriptors and potential noise, which may lead to overly optimistic performance. Additionally, the inclusion of pIC50 as an input feature may introduce data leakage, further inflating model accuracy. External validation and removal of activity-related variables are therefore recommended to ensure more realistic and robust predictions.
+Despite strong model performance, the results should be interpreted with caution. Cheminformatics datasets often contain high-dimensional descriptors and potential noise, which may lead to overly optimistic performance. Additionally, the inclusion of pIC50 as an input feature may introduce data leakage, further inflating model accuracy. External validation and removal of activity-related variables are therefore recommended to ensure more realistic and robust predictions.
 
 ## 12. Future Work
-Future work may include validating the models on external datasets, removing potential data leakage features such as activity-related variables, and exploring advanced deep learning methods to improve predictive performance.
+Future work may include validating the models on external datasets, removing potential data leakage features such as activity-related variables, and comparing additional modelling approaches after establishing a more reliable evaluation pipeline.
 
 ## 13. Repository Structure
 - [Regression QSAR for solubility prediction](https://github.com/fabienne-mansour/drug-discovery-qsar-ml/blob/main/01_ESOL_QSAR_Workflow.ipynb)
