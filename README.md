@@ -23,9 +23,10 @@ Together, these projects demonstrate a generalizable machine learning workflow a
 - [Model Interpretation & Validation](#7-model-interpretation--validation)
 - [Key Findings](#8-key-findings)
 - [Clinical Perspective](#9-clinical-perspective)
-- [Limitations](#10-limitations)
-- [Future Work](#11-future-work)
-- [Repository Structure](#12-repository-structure)
+- [References](#10-references)
+- [Limitations](#11-limitations)
+- [Future Work](#12-future-work)
+- [Repository Structure](#13-repository-structure)
 
 ## 2. Datasets
 
@@ -123,7 +124,7 @@ This project focuses on predicting molecular properties and activity. Project 4 
 
 > **Computational success is only the beginning of drug discovery.**
 
-## References
+## 10. References
 
 ### Clinical Drug Discovery
 
@@ -131,13 +132,13 @@ This project focuses on predicting molecular properties and activity. Project 4 
 
 - Egan, M. F., Kost, J., Tariot, P. N., et al. (2018). *Randomized Trial of Verubecestat for Mild-to-Moderate Alzheimer's Disease.* New England Journal of Medicine, 378(18), 1691–1703. https://doi.org/10.1056/NEJMoa1706441
 
-## 10. Limitations 
+## 11. Limitations 
 Despite excellent performance, results should be interpreted with caution. Cheminformatics datasets often contain high-dimensional descriptors and potential noise, which may lead to overly optimistic performance. Additionally, the inclusion of pIC50 as an input feature may introduce data leakage, further inflating model accuracy. External validation and removal of activity-related variables are therefore recommended to ensure more realistic and robust predictions.
 
-## 11. Future Work
+## 12. Future Work
 Future work may include validating the models on external datasets, removing potential data leakage features such as activity-related variables, and exploring advanced deep learning methods to improve predictive performance.
 
-## 12. Repository Structure
+## 13. Repository Structure
 - [Regression QSAR for solubility prediction](https://github.com/fabienne-mansour/drug-discovery-qsar-ml/blob/main/01_ESOL_QSAR_Workflow.ipynb)
 - [Classification QSAR for BACE-1 inhibitor prediction](https://github.com/fabienne-mansour/drug-discovery-qsar-ml/blob/main/02_BACE_inhibitor_QSAR_Workflow.ipynb)
 - [BACE-1 dataset](https://deepchemdata.s3-us-west-1.amazonaws.com/datasets/bace.csv) 
