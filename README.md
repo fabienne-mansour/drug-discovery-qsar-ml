@@ -146,3 +146,8 @@ Future work may include validating the models on external datasets, removing pot
 - ESOL dataset: Loaded directly from public URL in notebook
 - [Project overview and findings](https://github.com/fabienne-mansour/drug-discovery-qsar-ml/blob/main/README.md)
   
+## Copyright
+
+© 2026 Fabienne Mansour. All rights reserved.
+
+This repository is shared publicly for portfolio, educational and research demonstration purposes. No permission is granted to reproduce, redistribute, or create derivative works from the code, notebooks, figures, or written content without prior permission.
