@@ -83,10 +83,45 @@ Model interpretation and validation techniques are applied to better understand 
 - Feature importance analysis highlighted key molecular descriptors influencing predictions
 - The QSAR workflow successfully generalized across different drug discovery problems
 
-## 9. Clinical Relevance 
-BACE-1 inhibitors have been extensively explored for Alzheimer’s disease treatment by pharmaceutical companies including Merck, Eli Lilly, and Biogen. However, no BACE-1 inhibitor has received FDA approval due to lack of efficacy and safety concerns, including liver toxicity (Atabecestat) and failed Phase III trials (Verubecestat).
+## 9. Clinical Perspective
 
-These challenges highlight the importance of AI-driven drug discovery approaches to better identify promising candidates and reduce late-stage clinical failures.
+### From QSAR Prediction to Experimental Drug Discovery
+
+The two notebooks in this project explore different parts of early drug discovery. ESOL focuses on predicting aqueous solubility, while BACE-1 focuses on predicting molecular activity.
+
+### ESOL: Why Solubility Matters
+
+Aqueous solubility is an important property in drug development because poorly soluble compounds can be more difficult to formulate and may have limited exposure in the body.
+
+Predicting solubility using molecular descriptors can therefore help prioritise compounds earlier in the drug discovery process before more expensive experimental testing.
+
+### BACE-1: When Molecular Activity Meets Difficult Biology
+
+BACE-1 became an important target in Alzheimer’s disease because of its role in the production of amyloid-beta peptides. This led to extensive medicinal chemistry efforts and the development of several potent BACE-1 inhibitors.
+
+However, strong molecular activity did not translate into successful treatment.
+
+This is an important distinction when interpreting the BACE-1 classification model in this project. The model can help answer:
+
+> Does this molecular descriptor profile resemble compounds labelled as active BACE-1 inhibitors?
+
+It cannot answer:
+
+> Will inhibiting BACE-1 safely improve Alzheimer’s disease in patients?
+
+Verubecestat provides a useful real-world example. It was a potent BACE-1 inhibitor developed by Merck and progressed into Phase III clinical trials. In the EPOCH trial in patients with mild-to-moderate Alzheimer’s disease, verubecestat reduced amyloid-related biomarkers but did not improve cognitive or functional outcomes.
+
+This shows the difference between molecular activity, target engagement, and clinical benefit.
+
+The clinical experience with BACE-1 inhibitors highlights an important limitation of computational drug discovery. A QSAR model may identify molecular features associated with biological activity, but predicted activity does not guarantee therapeutic efficacy.
+
+Successful translation from an active molecule to a medicine also depends on target biology, selectivity, pharmacokinetics, safety, and ultimately demonstrated benefit in patients.
+
+Computational models therefore provide tools for prioritising hypotheses rather than substitutes for experimental and clinical validation.
+
+This project focuses on predicting molecular properties and activity. Project 4 extends this question further by exploring whether generative AI can propose new BACE-1 inhibitor-like molecules. Together, both projects highlight the same broader lesson:
+
+> **Computational success is only the beginning of drug discovery.**
 
 ## 10. Limitations 
 Despite excellent performance, results should be interpreted with caution. Cheminformatics datasets often contain high-dimensional descriptors and potential noise, which may lead to overly optimistic performance. Additionally, the inclusion of pIC50 as an input feature may introduce data leakage, further inflating model accuracy. External validation and removal of activity-related variables are therefore recommended to ensure more realistic and robust predictions.
