@@ -15,6 +15,8 @@ The ESOL dataset is used to build a **regression QSAR model** for predicting aqu
 
 Molecular descriptors are generated using RDKit, focusing on physicochemical features including LogP, molecular weight (MolWt), topological polar surface area (TPSA), hydrogen bond donors (HBD), hydrogen bond acceptors (HBA), and rotatable bonds (RotB), which are commonly used to evaluate drug-like properties.
 
+**Dataset:** [ESOL dataset](https://raw.githubusercontent.com/deepchem/deepchem/master/datasets/delaney-processed.csv)
+
 ### 2.2 BACE-1: Activity Prediction 
 The BACE-1 dataset is used to develop a **classification QSAR model** to predict inhibitor activity (active vs inactive) for a therapeutic target associated with Alzheimer's disease.
 
