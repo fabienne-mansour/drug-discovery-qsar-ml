@@ -10,6 +10,23 @@ Together, these projects demonstrate a generalizable machine learning workflow a
 
 **Tools:** Python, pandas, NumPy, scikit-learn, XGBoost, RDKit, Matplotlib, Jupyter Notebook.
 
+## Table of Contents
+
+- [Project Overview](#1-project-overview)
+- [Datasets](#2-datasets)
+  - [ESOL: Solubility Prediction](#21-esol-solubility-prediction)
+  - [BACE-1: Activity Prediction](#22-bace-1-activity-prediction)
+- [Feature Engineering](#3-feature-engineering)
+- [QSAR Workflow](#4-qsar-workflow)
+- [Models Evaluated](#5-models-evaluated)
+- [Results Summary](#6-results-summary)
+- [Model Interpretation & Validation](#7-model-interpretation--validation)
+- [Key Findings](#8-key-findings)
+- [Clinical Perspective](#9-clinical-perspective)
+- [Limitations](#10-limitations)
+- [Future Work](#11-future-work)
+- [Repository Structure](#12-repository-structure)
+
 ## 2. Datasets
 
 ### 2.1 ESOL: Solubility Prediction 
