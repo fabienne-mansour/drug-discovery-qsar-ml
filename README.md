@@ -72,7 +72,7 @@ Multiple classification models are evaluated for predicting BACE-1 inhibitor act
 Among the evaluated regression models, Random Forest achieved the best predictive performance. Feature importance analysis showed LogP as the most important descriptor, followed by molecular weight and polarity-related features, supporting the relevance of physicochemical properties in solubility prediction.
 
 ### 6.2 BACE-1 Results
-Among the evaluated classification models, XGBoost (threshold = 0.3) achieved the strongest performance in this experiment. The model showed high accuracy, strong ROC-AUC, and stable cross-validation results, although these findings should be interpreted cautiously because pIC50 was included as an input feature and may introduce data leakage.
+Among the evaluated classification models, XGBoost achieved the strongest performance in this experiment. The model showed high accuracy, strong ROC-AUC, and stable cross-validation results, although these findings should be interpreted cautiously because pIC50 was included as an input feature and may introduce data leakage.
 
 ## 7. Model Interpretation & Validation 
 Model interpretation and validation techniques are applied to better understand model performance and ensure reliability. These include feature importance analysis, PCA chemical space visualization, variance ratio assessment, cross-validation, and ROC curve evaluation.
