@@ -6,7 +6,7 @@ Drug discovery is a challenging and time-consuming process. Machine learning and
 
 This project applies machine learning to two drug discovery tasks. The first dataset (ESOL) focuses on regression, predicting aqueous solubility from molecular descriptors. The second dataset (BACE-1) focuses on classification, predicting inhibitor activity for a therapeutic target associated with Alzheimer's disease.
 
-Together, these projects demonstrate how a structured machine learning workflow can be applied to different drug discovery tasks, highlighting the role of Medical AI in supporting pharmaceutical research.
+Together, these projects helped me explore how the same overall QSAR workflow can be adapted to different problems, but also how much preprocessing, feature choice and validation can change the way model performance is interpreted. The BACE-1 analysis became especially important in this respect, because revisiting the initial results changed both the modelling workflow and the conclusions I drew from it.
 
 **Tools:** Python, pandas, NumPy, scikit-learn, XGBoost, RDKit, Matplotlib, Jupyter Notebook.
 
@@ -31,6 +31,7 @@ Together, these projects demonstrate how a structured machine learning workflow 
 ## 2. Datasets
 
 ### 2.1 ESOL: Solubility Prediction 
+
 The ESOL dataset is used to build a **regression QSAR model** for predicting aqueous solubility (logS), an important property in drug discovery that influences absorption and bioavailability.
 
 Molecular descriptors are generated using RDKit, focusing on physicochemical features including LogP, molecular weight (MolWt), topological polar surface area (TPSA), hydrogen bond donors (HBD), hydrogen bond acceptors (HBA), and rotatable bonds (RotB), which are commonly used to evaluate drug-like properties.
@@ -38,6 +39,7 @@ Molecular descriptors are generated using RDKit, focusing on physicochemical fea
 **Dataset:** [ESOL dataset](https://raw.githubusercontent.com/deepchem/deepchem/master/datasets/delaney-processed.csv)
 
 ### 2.2 BACE-1: Activity Prediction 
+
 The BACE-1 dataset is used to develop a **classification QSAR model** to predict inhibitor activity (active vs inactive) for a therapeutic target associated with Alzheimer's disease.
 
 This dataset contains high-dimensional molecular descriptors, introducing complexity and potential noise. Feature selection techniques were applied to improve model performance. The target variable distribution is relatively balanced, making the dataset suitable for classification modelling.
@@ -47,44 +49,72 @@ This dataset contains high-dimensional molecular descriptors, introducing comple
 ## 3. Feature Engineering 
 
 ### 3.1 ESOL 
+
 For the ESOL dataset, molecular descriptors are generated using RDKit to capture physicochemical properties relevant to aqueous solubility. These descriptors provide structured numerical features that enable machine learning models to predict solubility based on molecular characteristics.
 
 ### 3.2 BACE-1
-The BACE-1 dataset contains a high number of molecular descriptors, which may introduce noise and redundancy. To address this, low-variance features are removed to retain informative descriptors and improve model performance.
 
-Additionally, pIC50 is included in the dataset and represents experimental activity information, which introduces a potential data leakage risk. This limitation is acknowledged when interpreting model performance.
+The BACE-1 dataset contains a high number of molecular descriptors, which may introduce noise and redundancy. Low-variance features are removed to reduce the descriptor space before modelling.
+
+In the initial analysis, pIC50 was also included as an input feature. Feature importance later showed that it was the most influential predictor. Because pIC50 contains experimental activity information closely related to the classification target, I revisited the workflow and removed it from the feature matrix before repeating the analysis.
+
+I also revisited the Logistic Regression baseline using feature scaling, which I had not applied in the initial analysis.
 
 ## 4. QSAR Workflow
 
-A structured QSAR workflow is applied to both datasets to ensure consistency and reproducibility. This includes data preparation, train-test splitting, model development, model comparison, model interpretation, and validation to evaluate performance and robustness.
+A structured QSAR workflow is applied across both datasets, including data preparation, train-test splitting, feature selection, model comparison, interpretation and validation.
+
+The BACE-1 analysis also includes a revised modelling stage. After the initial results raised questions about pIC50 and preprocessing, I revisited the feature matrix and Logistic Regression baseline before repeating the model comparison using the corrected workflow.
 
 ## 5. Models Evaluated 
 
 ### 5.1 ESOL: Regression 
+
 Multiple regression models are evaluated for predicting aqueous solubility, including Linear Regression as a baseline model, and Random Forest and Gradient Boosting as non-linear ensemble methods to capture complex relationships between molecular descriptors and solubility.
 
-### 5.2 BACE-1: Classification 
-Multiple classification models are evaluated for predicting BACE-1 inhibitor activity. Logistic Regression is used as a baseline model, while Random Forest and XGBoost are applied as ensemble methods to capture complex relationships within the high-dimensional descriptor space.
+### 5.2 BACE-1: Classification
+
+Multiple classification models are evaluated for predicting BACE-1 inhibitor activity. Logistic Regression is used as a baseline model, while Random Forest and XGBoost are applied as ensemble methods to capture more complex relationships within the high-dimensional descriptor space.
+
+The Logistic Regression baseline is later revisited using feature scaling after the initial analysis showed very poor performance.
 
 ## 6. Results Summary 
 
 ### 6.1 ESOL Results
+
 Among the evaluated regression models, Random Forest achieved the best predictive performance. Feature importance analysis showed LogP as the most important descriptor, followed by molecular weight and polarity-related features, supporting the relevance of physicochemical properties in solubility prediction.
 
 ### 6.2 BACE-1 Results
-Among the evaluated classification models, XGBoost achieved the strongest performance in this experiment. The model showed high accuracy, strong ROC-AUC, and stable cross-validation results, although these findings should be interpreted cautiously because pIC50 was included as an input feature and may introduce data leakage.
 
-## 7. Model Interpretation & Validation 
-Model interpretation and validation techniques are applied to better understand model performance and ensure reliability. These include feature importance analysis, PCA chemical space visualization, variance ratio assessment, cross-validation, and ROC curve evaluation.
+The revised BACE-1 workflow produced a different picture from the initial analysis.
+
+After removing pIC50 and scaling the molecular descriptors for Logistic Regression, the revised Logistic Regression baseline achieved 89.8% accuracy and a ROC-AUC of 0.949.
+
+Random Forest achieved 92.7% accuracy with a ROC-AUC of 0.980, while XGBoost remained the strongest model with 99.0% accuracy and a ROC-AUC of 0.9999.
+
+Five-fold cross-validation of the revised XGBoost workflow produced a mean ROC-AUC of 0.973 with a standard deviation of 0.055. Four folds achieved a ROC-AUC of 1.0, while one fold was lower at 0.863, showing that performance was generally strong but could still vary across different data splits.
+
+## 7. Model Interpretation & Validation
+
+Model interpretation and validation were used across both QSAR tasks to look beyond the headline performance metrics.
+
+For ESOL, feature importance highlighted LogP, molecular weight and polarity-related descriptors as important contributors to solubility prediction. PCA was used to explore the molecular descriptor space, while cross-validation was used to assess model stability.
+
+For BACE-1, the interpretation stage became especially important because the initial results raised questions about both preprocessing and feature choice. Feature importance highlighted pIC50 as a potential leakage source, which led to a revised modelling workflow. PCA, threshold exploration, cross-validation and ROC analysis were then used to examine the corrected models more closely.
+
+Across both projects, these steps helped me understand that model performance is only one part of the analysis. How the result was produced, how stable it is, and what the model may be learning are just as important.
 
 ## 8. Key Findings
-- Ensemble models outperformed baseline models in both regression and classification tasks
-- Random Forest demonstrated strong performance for solubility prediction in the ESOL dataset
-- XGBoost achieved the best classification performance for BACE-1 inhibitor prediction
-- Feature importance analysis highlighted key molecular descriptors influencing predictions
-- The same structured QSAR workflow could be adapted to both regression and classification tasks in drug discovery
- 
 
+- Random Forest performed strongly for solubility prediction in the ESOL dataset.
+- Revisiting the BACE-1 workflow substantially improved the Logistic Regression baseline.
+- Removing pIC50 reduced the performance of Random Forest and XGBoost slightly, but both models remained strong.
+- XGBoost remained the best-performing BACE-1 classifier after the revised analysis.
+- PCA showed substantial overlap between active and inactive compounds in the first two principal components despite strong classification performance.
+- Threshold exploration showed how increasing recall for active compounds could also increase false positives.
+- The project showed me that both unusually weak and unusually strong model results can be worth questioning.
+- The same overall QSAR workflow could be adapted to regression and classification, but preprocessing and validation choices needed to change with the problem.
+ 
 ## 9. Clinical Perspective
 
 ### From QSAR Prediction to Experimental Drug Discovery
@@ -103,7 +133,7 @@ BACE-1 became an important target in Alzheimer’s disease because of its role i
 
 However, strong molecular activity did not translate into successful treatment.
 
-This is an important distinction when interpreting the BACE-1 classification model in this project. The model can help answer:
+This is an important distinction when interpreting the revised BACE-1 classification results in this project:
 
 > Does this molecular descriptor profile resemble compounds labelled as active BACE-1 inhibitors?
 
@@ -133,13 +163,28 @@ This project focuses on predicting molecular properties and activity. Project 4 
 
 - Egan, M. F., Kost, J., Tariot, P. N., et al. (2018). *Randomized Trial of Verubecestat for Mild-to-Moderate Alzheimer's Disease.* New England Journal of Medicine, 378(18), 1691–1703. https://doi.org/10.1056/NEJMoa1706441
 
-## 11. Limitations 
-Despite strong model performance, the results should be interpreted with caution. Cheminformatics datasets often contain high-dimensional descriptors and potential noise, which may lead to overly optimistic performance. Additionally, the inclusion of pIC50 as an input feature may introduce data leakage, further inflating model accuracy. External validation and removal of activity-related variables are therefore recommended to ensure more realistic and robust predictions.
+## 11. Limitations
+
+Despite the strong revised BACE-1 results, there are still important limitations to consider.
+
+The models were evaluated using a random train-test split, which may allow chemically similar compounds to appear in both the training and test sets. This could make performance look stronger than it would be on structurally different molecules.
+
+The revised XGBoost model also showed some variation across cross-validation folds, with one ROC-AUC score lower than the others. This suggests that performance was generally strong but not equally stable across every split.
+
+The 0.3 classification threshold was explored using the test set, so it should be treated as exploratory rather than as a formally optimised or validated threshold.
+
+External validation would therefore be important before drawing conclusions about how well the model would perform beyond this dataset.
 
 ## 12. Future Work
-Future work may include validating the models on external datasets, removing potential data leakage features such as activity-related variables, and comparing additional modelling approaches after establishing a more reliable evaluation pipeline.
+
+Future work could include validating the BACE-1 models on an independent external dataset and using scaffold-based splitting to test performance on structurally different molecules.
+
+Additional modelling approaches could also be compared using the revised leakage-free feature set.
+
+For future threshold selection, a separate validation set could be used rather than exploring the threshold on the test set.
 
 ## 13. Repository Structure
+
 - [Regression QSAR for solubility prediction](https://github.com/fabienne-mansour/drug-discovery-qsar-ml/blob/main/01_ESOL_QSAR_Workflow.ipynb)
 - [Classification QSAR for BACE-1 inhibitor prediction](https://github.com/fabienne-mansour/drug-discovery-qsar-ml/blob/main/02_BACE_inhibitor_QSAR_Workflow.ipynb)
 - [BACE-1 dataset](https://deepchemdata.s3-us-west-1.amazonaws.com/datasets/bace.csv) 
