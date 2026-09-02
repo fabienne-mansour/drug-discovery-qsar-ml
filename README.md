@@ -108,7 +108,7 @@ Across both projects, these steps helped me understand that model performance is
 
 - Random Forest performed strongly for solubility prediction in the ESOL dataset.
 - Revisiting the BACE-1 workflow substantially improved the Logistic Regression baseline.
-- Removing pIC50 reduced the performance of Random Forest and XGBoost slightly, but both models remained strong.
+- Removing pIC50 reduced the performance of Random Forest and XGBoost, but both models remained strong.
 - XGBoost remained the best-performing BACE-1 classifier after the revised analysis.
 - PCA showed substantial overlap between active and inactive compounds in the first two principal components despite strong classification performance.
 - Threshold exploration showed how increasing recall for active compounds could also increase false positives.
@@ -133,7 +133,7 @@ BACE-1 became an important target in Alzheimer’s disease because of its role i
 
 However, strong molecular activity did not translate into successful treatment.
 
-This is an important distinction when interpreting the revised BACE-1 classification results in this project:
+This is an important distinction when interpreting the revised BACE-1 classification results in this project. The model can help answer:
 
 > Does this molecular descriptor profile resemble compounds labelled as active BACE-1 inhibitors?
 
@@ -167,7 +167,7 @@ This project focuses on predicting molecular properties and activity. Project 4 
 
 Despite the strong revised BACE-1 results, there are still important limitations to consider.
 
-The models were evaluated using a random train-test split, which may allow chemically similar compounds to appear in both the training and test sets. This could make performance look stronger than it would be on structurally different molecules.
+The BACE-1 models were evaluated using a random train-test split, which may allow chemically similar compounds to appear in both the training and test sets. This could make performance look stronger than it would be on structurally different molecules.
 
 The revised XGBoost model also showed some variation across cross-validation folds, with one ROC-AUC score lower than the others. This suggests that performance was generally strong but not equally stable across every split.
 
