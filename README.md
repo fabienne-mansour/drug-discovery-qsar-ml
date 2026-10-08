@@ -175,11 +175,13 @@ The 0.3 classification threshold was explored using the test set, so it should b
 
 External validation would therefore be important before drawing conclusions about how well the model would perform beyond this dataset.
 
+The source dataset also contained metadata and identifier-like variables that warrant further investigation. The `Model` column was excluded before creating the stratified random split without examining whether it represented a predefined dataset partition, while the numerical `canvasUID` column remained in the feature matrix. Because `canvasUID` appears to be identifier-like rather than a molecular descriptor, its possible influence on model performance was not assessed.
+
 ## 12. Future Work
 
 Future work could include validating the BACE-1 models on an independent external dataset and using scaffold-based splitting to test performance on structurally different molecules.
 
-Additional modelling approaches could also be compared using the revised leakage-free feature set.
+A follow-up analysis could explicitly exclude identifier-like variables such as `canvasUID`, investigate the meaning of the source `Model` metadata, and repeat the model comparison using the revised molecular feature set.
 
 For future threshold selection, a separate validation set could be used rather than exploring the threshold on the test set.
 
