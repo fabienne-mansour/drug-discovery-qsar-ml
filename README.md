@@ -192,6 +192,11 @@ For future threshold selection, a separate validation set could be used rather t
 - [BACE-1 dataset](https://deepchemdata.s3-us-west-1.amazonaws.com/datasets/bace.csv) 
 - ESOL dataset: Loaded directly from public URL in notebook
 - [Project overview and findings](https://github.com/fabienne-mansour/drug-discovery-qsar-ml/blob/main/README.md)
+
+## Disclaimer
+
+This project was developed for educational and research purposes as part of a medical AI portfolio. The models were evaluated using public research datasets and have not been experimentally or clinically validated for drug discovery or therapeutic development.
+The results should not be interpreted as medical advice or as evidence that any predicted molecular property, BACE-1 activity, or compound would be safe, effective, or suitable for clinical use.
   
 ## Copyright
 
