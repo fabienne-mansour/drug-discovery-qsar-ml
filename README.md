@@ -196,6 +196,7 @@ For future threshold selection, a separate validation set could be used rather t
 ## Disclaimer
 
 This project was developed for educational and research purposes as part of a medical AI portfolio. The models were evaluated using public research datasets and have not been experimentally or clinically validated for drug discovery or therapeutic development.
+
 The results should not be interpreted as medical advice or as evidence that any predicted molecular property, BACE-1 activity, or compound would be safe, effective, or suitable for clinical use.
   
 ## Copyright
