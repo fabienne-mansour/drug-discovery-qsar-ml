@@ -46,6 +46,12 @@ This dataset contains high-dimensional molecular descriptors, introducing comple
 
 **Dataset:** [BACE-1 dataset (DeepChem)](https://deepchemdata.s3-us-west-1.amazonaws.com/datasets/bace.csv) 
 
+**Running the BACE-1 notebook**
+
+The dataset is not included in this repository. Download `bace.csv` from the DeepChem dataset link above, create a `data` folder in the repository root, and save the downloaded file as `data/bace.csv`.
+
+The notebook loads the dataset using the relative path `data/bace.csv`.
+
 ## 3. Feature Engineering 
 
 ### 3.1 ESOL 
